@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>StudentChatBox — Secure Login</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="login-page">
+  <div class="bg-animated">
+    <div class="bg-blur"></div>
+    <div class="bg-gradient"></div>
+  </div>
+
+  <main class="login-card">
+    <div class="logo">SCB</div>
+    <h1>StudentChatBox</h1>
+    <p class="subtitle">Private chat. Expires in 1 hour.</p>
+
+    <form id="authForm" class="auth-form">
+      <label class="label">Enter password</label>
+      <input id="password" type="password" placeholder="Password" autocomplete="off" class="input" />
+      <button class="btn primary" type="submit">Continue</button>
+      <p id="err" class="err"></p>
+    </form>
+
+    <small class="hint">Tip: password provided by admin</small>
+  </main>
+
+  <footer class="login-footer">Made with ♥ — StudentChatBox</footer>
+
+  <script>
+    const form = document.getElementById('authForm');
+    const err = document.getElementById('err');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      err.textContent = '';
+      const pw = document.getElementById('password').value;
+      try {
+        const res = await fetch('/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: pw }) });
+        if (res.ok) return (location.href = '/');
+        err.textContent = 'Wrong password';
+      } catch (e) {
+        err.textContent = 'Network error';
+      }
+    });
+  </script>
+</body>
+</html>

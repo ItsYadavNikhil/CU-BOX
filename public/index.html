@@ -1,109 +1,66 @@
-<!-- Simple Real-time Chat App (HTML + CSS + JS + Node + Socket.io) -->
-<!-- FRONTEND FILE: public/index.html -->
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Student ChatBox</title>
-    <style>
-        body {
-            font-family: Arial;
-            background: #34abda;
-            display: flex;
-            justify-content: center;
-            padding-top: 40px;
-        }
-        
-        #app {
-            width: 350px;
-            background: rgb(59, 122, 195);
-            border-radius: 8px;
-            padding: 15px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        }
-        
-        #messages {
-            height: 300px;
-            overflow-y: auto;
-            border: 1px solid #ccc;
-            padding: 10px;
-            margin-bottom: 10px;
-            background: #fff;
-        }
-        
-        #messages div {
-            padding: 5px;
-            margin: 5px 0;
-            background: #e8f1ff;
-            border-radius: 5px;
-        }
-        
-        input {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #aaa;
-            border-radius: 5px;
-            margin-top: 5px;
-        }
-        
-        button {
-            width: 100%;
-            padding: 10px;
-            margin-top: 5px;
-            background: #007bff;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-    </style>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CU BOX</title>
+    <link rel="icon" href="/components/cuboxfav.jpg" border-radius="10" type="image/jpeg">
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 </head>
-
 <body>
+    <div class="container">
+        <div class="chat-window">
+            <div class="chat-header">
+                <div class="brand">
+                    <div class="logo-circle">SCB</div>
+                    <div class="brand-text">CU BOX</div>
+                </div>
+                <div class="status">Secure • Expires 1 hour</div>
+            </div>
 
-    <div id="app">
-        <h2>DiscussionBox</h2>
-        <div id="messages"></div>
-        <input type="text" id="username" placeholder="Enter your name" />
-        <input type="text" id="message" placeholder="Type message..." />
-        <button onclick="sendMessage()">Send</button>
+            <div id="messages" class="chat-messages" aria-live="polite"></div>
+
+            <div class="chat-input">
+                <input id="text" class="text-input" placeholder="Type a message" />
+                <div class="controls">
+                    <input id="file" type="file" class="file-input" />
+                    <button id="gifBtn" class="btn" title="Send GIF"><img src="/components/sticky.jpeg" alt="GIF" width="20" height="20"></button>
+                    <button id="record" class="btn"><img src="/components/rec.png" alt="Record" width="50" height="30"></button>
+                    <button id="send" class="btn primary">Send</button>
+                </div>
+            </div>
+
+            <!-- GIF Search Modal -->
+            <div id="gifModal" class="modal" style="display:none;">
+                <div class="modal-card" style="width:90%;max-width:500px;">
+                    <h3>Search GIFs</h3>
+                    <div style="display:flex;gap:8px;margin:12px 0;">
+                        <input id="gifSearch" class="input" placeholder="Search for GIFs..." style="flex:1;" />
+                        <button id="gifSearchBtn" class="btn primary">Search</button>
+                    </div>
+                    <div id="gifResults" class="gif-results"></div>
+                    <div style="margin-top:12px;text-align:right;">
+                        <button id="gifCloseBtn" class="btn">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- overlay to request name before chatting -->
+    <div id="nameModal" class="modal">
+        <div class="modal-card">
+            <h3>Welcome</h3>
+            <p>Please enter your display name to join the chat</p>
+            <input id="author" class="input" placeholder="Your name" maxlength="30" />
+            <div style="display:flex;gap:8px;margin-top:12px;">
+                <button id="startBtn" class="btn primary">Start Chat</button>
+            </div>
+        </div>
     </div>
 
     <script src="/socket.io/socket.io.js"></script>
-    <script>
-        const socket = io();
-        const messages = document.getElementById("messages");
-
-        function sendMessage() {
-            const user = document.getElementById("username").value;
-            const msg = document.getElementById("message").value;
-            if (!user || !msg) return alert("Enter name & message");
-
-            socket.emit("chat", {
-                user,
-                msg
-            });
-            document.getElementById("message").value = "";
-        }
-
-        socket.on("chat", data => {
-            const div = document.createElement("div");
-            div.textContent = `${data.user}: ${data.msg}`;
-            messages.appendChild(div);
-            messages.scrollTop = messages.scrollHeight;
-        });
-    </script>
-
+    <script src="app.js"></script>
 </body>
-
 </html>
-
-<!-- ========================= -->
-<!-- BACKEND FILE: server.js   -->
-<!-- ========================= -->
-
-<!-- /* Install first: npm init -y npm install express socket.io Run: node server.js Visit: http://localhost:3000 */ const express = require("express"); const app = express(); const http = require("http").createServer(app); const io = require("socket.io")(http);
-app.use(express.static("public")); io.on("connection", socket => { socket.on("chat", data => { io.emit("chat", data); }); }); http.listen(3000, () => console.log("Server running on http://localhost:3000")); -->
